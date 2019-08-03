@@ -100,3 +100,7 @@ https://qiita.com/uhyo/items/ab8e273e1eb71d02e29a
 ## HTML/JSX(XML部分)
 
 クラス・ID名はUCCを使いましょう。
+
+## CSS
+
+表示が上にあるものから順にスタイルを記述しましょう。
