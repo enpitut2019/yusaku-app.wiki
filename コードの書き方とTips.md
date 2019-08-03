@@ -53,12 +53,19 @@ function someFunction() { // 関数someFunction()
 }
 
 // クラス名は最初が大文字からはじまるキャメルケース（UCC）を使いましょう
-function SomeClass() { // クラス SomeClass （のコンストラクタ関数）
+function SomeClass() { // クラス SomeClass （のコンストラクタ関数と考えることができる）
   // ...
 }
 ```
 
 困ったら[Felix's Node.js Style Guide](http://popkirby.github.io/contents/nodeguide/style.html) に従いましょう。  
+
+### JavaScriptについて
+`function`文でクラスを定義するのに違和感を覚えるかもしれません。  
+JavaScriptはオブジェクト指向型言語ですが、プロトタイプベースのオブジェクト指向型言語であることに注意しましょう。  
+大まかに言えば、**（クラスベースの言語であるC++, Javaなどとは異なり）** クラスオブジェクトからインスタンスオブジェクトを生成する **のではなく** 、 **すべてのオブジェクトはインスタンスであり** 新しいインスタンスを生成するときはインスタンスのコピーを作る形になります。  
+`function`文で「クラス」を定義しているのは、実はインスタンスオブジェクトをの複製を生成する関数を定義しています。  
+この辺の話は僕(yaplus)も間違えているかもしれないので、 https://qiita.com/uhyo/items/ab8e273e1eb71d02e29a などを参考にしてください。
 
 ## HTML/JSX(XML部分)
 
