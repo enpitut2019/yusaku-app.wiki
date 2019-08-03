@@ -48,24 +48,62 @@ const FUGA_HOGE
 // 変数名は最初が小文字からはじまるキャメルケース（LCC）を使いましょう
 let fooBar;
 var barFoo;
-function someFunction() { // 関数someFunction()
+function someFunction(x) { // 関数someFunction()
   // ...
 }
 
 // クラス名は最初が大文字からはじまるキャメルケース（UCC）を使いましょう
-function SomeClass() { // クラス SomeClass （のコンストラクタ関数と考えることができる）
+function SomeClass(hoge, fuga) { // クラス SomeClass （のコンストラクタ関数と考えることができる）
   // ...
 }
 ```
 
 困ったら[Felix's Node.js Style Guide](http://popkirby.github.io/contents/nodeguide/style.html) に従いましょう。  
 
-### JavaScriptについて
-`function`文でクラスを定義するのに違和感を覚えるかもしれません。  
+### JavaScriptにおけるクラス定義について
+C++, Javaなどのオブジェクト指向型に慣れている人は、 `function`文でクラスを定義するのに違和感を覚えるかもしれません。  
 JavaScriptはオブジェクト指向型言語ですが、プロトタイプベースのオブジェクト指向型言語であることに注意しましょう。  
 大まかに言えば、**（クラスベースの言語であるC++, Javaなどとは異なり）** クラスオブジェクトからインスタンスオブジェクトを生成する **のではなく** 、 **すべてのオブジェクトはインスタンスであり** 新しいインスタンスを生成するときはインスタンスのコピーを作る形になります。  
-`function`文で「クラス」を定義しているのは、実はインスタンスオブジェクトをの複製を生成する関数を定義しています。  
-この辺の話は僕(yaplus)も間違えているかもしれないので、 https://qiita.com/uhyo/items/ab8e273e1eb71d02e29a などを参考にしてください。
+`function`文で「クラス」を定義しているのは、実はインスタンスオブジェクトを複製を生成する関数を定義しています。  
+
+ECMAScript2015 からはクラスベースの言語のクラス定義に **似た** クラス定義記法として `class` 文が追加されています。`class` 文は **糖衣構文である**ことに注意してください。
+
+```
+function SomeClass(hoge, fuga) { // クラス SomeClass
+  // ...
+}
+
+// 上の定義はほとんど下の定義と同じです
+
+class SomeClass() { // クラス SomeClass
+  constructor(hoge, fuga) {
+    // ...
+  }
+}
+```
+
+`function`文によるクラス宣言と`class`文によるクラス宣言の違いは、Hoistingの有無にあります。`class`文によるクラス宣言はHoisting **されない** ため、あるクラスを利用する行より前にそのクラスが宣言されている必要があります。
+
+```
+function SomeClass(hoge, fuga) { // クラス SomeClass
+  // ...
+}
+
+// 上の宣言はほとんど下の宣言と同じです
+
+class SomeClass() { // クラス SomeClass
+  constructor(hoge, fuga) {
+    // ...
+  }
+}
+```
+
+この辺の話は僕(yaplus)も間違えているかもしれないので、 次のサイトを参考にしてください：  
+https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/function
+https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Classes
+https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Functions/Method_definitions
+https://qiita.com/niisan-tokyo/items/83582bc0646239cf6cb8
+https://qiita.com/uhyo/items/ab8e273e1eb71d02e29a
 
 ## HTML/JSX(XML部分)
 
