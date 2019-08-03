@@ -85,17 +85,9 @@ class SomeClass() { // クラス SomeClass
 `function`文によるクラス宣言と`class`文によるクラス宣言の違いは、Hoistingの有無にあります。`class`文によるクラス宣言はHoisting **されない** ため、あるクラスを利用する行より前にそのクラスが宣言されている必要があります。
 
 ```
-function SomeClass(hoge, fuga) { // クラス SomeClass
-  // ...
-}
+const x = new SomeClass(); // クラス定義より前に書かれているのでエラーとなる
 
-// 上の宣言はほとんど下の宣言と同じです
-
-class SomeClass() { // クラス SomeClass
-  constructor(hoge, fuga) {
-    // ...
-  }
-}
+class SomeClass {}
 ```
 
 この辺の話は僕(yaplus)も間違えているかもしれないので、 次のサイトを参考にしてください：  
