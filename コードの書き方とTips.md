@@ -53,7 +53,7 @@ function someFunction(x) { // 関数someFunction()
 }
 
 // クラス名は最初が大文字からはじまるキャメルケース（UCC）を使いましょう
-function SomeClass(hoge, fuga) { // クラス SomeClass （のコンストラクタ関数と考えることができる）
+function SomeClass(hoge, fuga) { // クラス SomeClass （のコンストラクタ）
   // ...
 }
 ```
