@@ -62,6 +62,8 @@ function SomeClass(hoge, fuga) { // クラス SomeClass （のコンストラク
 
 ### クラスについて
 
+#### 結論：class文を使いましょう
+
 JavaScriptはオブジェクト指向型言語ですが、**プロトタイプベース**のオブジェクト指向型言語です。  
 大まかに言えば、**（クラスベースの言語であるC++, Javaなどとは異なり）** クラスオブジェクトからインスタンスオブジェクトを生成する **のではなく** 、 **すべてのオブジェクトがインスタンス（のようなもの）であり** 新しいオブジェクトを生成するときはあるオブジェクトの原型（プロトタイプ）のコピーを作る形になります。  
 以降の説明では、クラスベースの言語に慣れていると仮定して、**便宜上**クラスケースの言語における「クラス」や「インスタンス」をJavaScriptに当てはめていると考えてください。
@@ -137,8 +139,9 @@ const x = new SomeClass(); // クラス定義より前に書かれているの�
 class SomeClass {}
 ```
 
-このほかにもオブジェクトをreturnする関数（ファクトリ関数）によるオブジェクトの生成方法がありますが、ここでは扱いません。
+** ここでは、Reactのcomponentの記法の慣例や、みなさんがクラスベースの言語に慣れていることから、class文を使うことにしましょう。**
 
+このほかにもオブジェクトをreturnする関数（ファクトリ関数）によるオブジェクトの生成方法がありますが、ここでは扱いません。  
 この辺の話は僕(yaplus)も間違えているかもしれないので、 次のサイトを参考にしてください：  
 https://medium.com/javascript-scene/javascript-factory-functions-vs-constructor-functions-vs-classes-2f22ceddf33e
 https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/function
