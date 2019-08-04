@@ -89,7 +89,7 @@ Car.isCar = function (obj) {
 };
 
 // Carを継承したSedanを追加
-function Sedan () {
+function Sedan (name) {
   /* 略 */
 }
 Sedan.prototype = new Car(); // SedanのprototypeチェーンにCarを追加（＝継承）
@@ -102,7 +102,7 @@ let sedan = new Sedan('クラウン');
 
 クラスベースの言語における継承チェーンにあたるものは、JavaScriptにおいては同じクラス同士て共有される`prototype`チェーンとして考えることができます。たとえば、上の例での`car`と`sedan`は同じ`prototype`を共有しています。  
 
-ECMAScript2015 からはクラスベースの言語のクラス定義に **似た** クラス定義記法として `class` 文が追加されています。`class` 文は上のコンストラクタ関数の **糖衣構文である**ことに注意してください。
+ECMAScript2015 からはクラスベースの言語のクラス定義に **似た** 記法として `class` 文が追加されています。`class` 文は上のコンストラクタ関数の **糖衣構文である**ことに注意してください。
 
 ```
 // class
