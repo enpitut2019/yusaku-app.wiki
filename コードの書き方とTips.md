@@ -1,4 +1,4 @@
-## 最も大事なこと
+## コードを書く上での作法
 
 - **コードの意図が伝わるようにしよう**
   - まともな変数・クラス・関数名があれば一目でその処理がわかるはず
@@ -13,7 +13,7 @@
 - **一度に一つの処理をするようにしよう**
   - 計算結果を一旦変数に代入したり、処理を複数の関数に分けるなど、コードを分割しよう
 
-## ブランチ名
+## gitのブランチ
 
 **ブランチ名は作業単位で区切りましょう。** 
 具体的には次のような感じです。作業名には、`add`(新機能), `update`(既存のものの見た目の更新), `fix`(既存のもののバグ修正) をつけましょう。
@@ -60,27 +60,74 @@ function SomeClass(hoge, fuga) { // クラス SomeClass （のコンストラク
 
 困ったら[Felix's Node.js Style Guide](http://popkirby.github.io/contents/nodeguide/style.html) に従いましょう。  
 
-### JavaScriptにおけるクラス定義について
-C++, Javaなどの（クラスベースの）オブジェクト指向型言語に慣れている人は、 `function`文でクラスを定義するのに違和感を覚えるかもしれません。  
-**JavaScriptはオブジェクト指向型言語ですが、プロトタイプベースのオブジェクト指向型言語であることに注意しましょう。**  
-大まかに言えば、**（クラスベースの言語であるC++, Javaなどとは異なり）** クラスオブジェクトからインスタンスオブジェクトを生成する **のではなく** 、 **すべてのオブジェクトはインスタンスであり** 新しいインスタンスを生成するときはインスタンスのコピーを作る形になります。  
-`function`文で「クラス」を定義しているのは、実はインスタンスオブジェクトの複製を生成する関数を定義しています。  
+### クラスについて
 
-ECMAScript2015 からはクラスベースの言語のクラス定義に **似た** クラス定義記法として `class` 文が追加されています。`class` 文は **糖衣構文である**ことに注意してください。
+JavaScriptはオブジェクト指向型言語ですが、**プロトタイプベース**のオブジェクト指向型言語です。  
+大まかに言えば、**（クラスベースの言語であるC++, Javaなどとは異なり）** クラスオブジェクトからインスタンスオブジェクトを生成する **のではなく** 、 **すべてのオブジェクトがインスタンス（のようなもの）であり** 新しいオブジェクトを生成するときはあるオブジェクトの原型（プロトタイプ）のコピーを作る形になります。  
+以降の説明では、クラスベースの言語に慣れていると仮定して、**便宜上**クラスケースの言語における「クラス」や「インスタンス」をJavaScriptに当てはめていると考えてください。
 
+JavaScriptにはクラスの定義（実際にはオブジェクトの生成）の手段がいくつかあります。1つは上のように`function`でクラスを定義する方法です （これをオブジェクトの**コンストラクタ関数**といいます）。C++, Javaなどに慣れている人は、 `function`文でクラスを定義するのに違和感を覚えるかもしれません。`function`文で「クラス」を定義しているのは、実はオブジェクトを生成するコンストラクタ関数を定義しています。  
 ```
-function SomeClass(hoge, fuga) { // クラス SomeClass
-  // ...
+// コンストラクタ
+function Car (name) {
+  this.name = name; // オブジェクトの持つ変数
+  this.brake = function() { // インスタンスメソッド
+    console.log('キキーッ');
+  };
 }
 
-// 上の定義はほとんど下の定義と同じです
+// prototypeを用いてインスタンスメソッドを追加することもできる
+Car.prototype.drive = function () {
+  console.log('ブーン');
+};
 
-class SomeClass() { // クラス SomeClass
-  constructor(hoge, fuga) {
-    // ...
+// クラスメソッドを追加することもできる
+Car.isCar = function (obj) {
+  return Car.prototype.isPrototypeOf(obj);
+};
+
+// Carを継承したSedanを追加
+function Sedan () {
+  /* 略 */
+}
+Sedan.prototype = new Car(); // SedanのprototypeチェーンにCarを追加（＝継承）
+// Object.setPrototypeOf(Sedan.prototype, Car.prototype); と書くこともできる
+
+// 下の2つは同じprototype(Car)をチェーン上に持つ
+let car = new Car('カローラ');
+let sedan = new Sedan('クラウン');
+```
+
+クラスベースの言語における継承チェーンにあたるものは、JavaScriptにおいては同じクラス同士て共有される`prototype`チェーンとして考えることができます。たとえば、上の例での`car`と`sedan`は同じ`prototype`を共有しています。  
+
+ECMAScript2015 からはクラスベースの言語のクラス定義に **似た** クラス定義記法として `class` 文が追加されています。`class` 文は上のコンストラクタ関数の **糖衣構文である**ことに注意してください。
+
+```
+// class
+class Car {
+  constructor(name) {
+    this.name = name; // オブジェクトの持つ変数
   }
+
+  brake() { // インスタンスメソッド
+    console.log('キキーッ');
+  };
+  
+  static isCar(obj) { // クラスメソッド
+    return Car.prototype.isPrototypeOf(obj);
+  };
+}
+
+// 継承の書き方もクラスベースの言語に似ている
+class Sedan extends Car {
+  constructor(name) {
+    super(name);
+    /* 略 */
+  }
+
 }
 ```
+あくまでJavaScriptの本質を隠蔽して、クラスベースの言語「らしく」しているコードであることから、`class`文の利用は好まれない場合があります。( https://postd.cc/javascript-inheritance-patterns/ )
 
 `function`文によるクラス宣言と`class`文によるクラス宣言の違いは、Hoistingの有無にあります。`class`文によるクラス宣言はHoisting **されない** ため、あるクラスを利用する行より前にそのクラスが宣言されている必要があります。
 
@@ -90,7 +137,10 @@ const x = new SomeClass(); // クラス定義より前に書かれているの�
 class SomeClass {}
 ```
 
+このほかにもオブジェクトをreturnする関数（ファクトリ関数）によるオブジェクトの生成方法がありますが、ここでは扱いません。
+
 この辺の話は僕(yaplus)も間違えているかもしれないので、 次のサイトを参考にしてください：  
+https://medium.com/javascript-scene/javascript-factory-functions-vs-constructor-functions-vs-classes-2f22ceddf33e
 https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/function
 https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Classes
 https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Functions/Method_definitions
