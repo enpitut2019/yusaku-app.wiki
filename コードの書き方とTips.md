@@ -16,13 +16,18 @@
 ## gitのブランチ
 
 **ブランチ名は作業単位で区切りましょう。** 
-具体的には次のような感じです。作業名には、`add`(新機能), `update`(既存のものの見た目の更新), `fix`(既存のもののバグ修正) をつけましょう。
+作業名には、`feature`(新機能), `update`(既存のものの見た目の更新), `fix`(既存のもののバグ修正) をつけましょう。
 
 ```
-feature/<作業日>/<自分の名前>/<作業名>
+# 新機能
+feature/<作業名>
+# バグ修正
+fix/<作業名>
+# 見た目の更新
+update/<作業名>
 
 # 例 （新機能 some-good-feature を追加したとき）
-feature/20190803/yaplus/add-some-good-feature
+feature/some-good-feature
 ```
 
 ## コミットメッセージ
