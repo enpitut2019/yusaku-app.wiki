@@ -10,10 +10,18 @@
 
 
 #### `curl`を用いたサンプル
+
+- エピソードの投稿
 ```sh
 curl -H 'Content-Type:application/json' -d '{"year":22,"prefecture": "栃木県","content":"餃子を食べさせられ過ぎて餃子をきらいになった","name":"S"}' http://localhost:3000/api/episode
 ```
 
+- エピソードの取得
+```sh
+curl localhost:3000/api/episodes
+```
+
+- 🤟を押す
 ```sh
 curl -H 'Content-Type:application/json' -d '{"id":1}' http://localhost:3000/api/reaction/like
 ```
