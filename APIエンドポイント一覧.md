@@ -7,3 +7,13 @@
 |「自分のことかも？」を押す |POST | api/reaction/me | '{"id":INTEGER,"prefecture":STRING}' | prefectureは「oita」のような文字列 |
 |「知り合いのことかも？」を押す |POST | api/reaction/friend | '{"id":INTEGER,"prefecture":STRING}' | prefectureは「oita」のような文字列 |
 |🤟を押す |POST | api/reaction/like | '{"id":INTEGER}' |  |
+
+
+#### `curl`を用いたサンプル
+```sh
+curl -H 'Content-Type:application/json' -d '{"year":22,"prefecture": "栃木県","content":"餃子を食べさせられ過ぎて餃子をきらいになった","name":"S"}' http://localhost:3000/api/episode
+```
+
+```sh
+curl -H 'Content-Type:application/json' -d '{"id":1}' http://localhost:3000/api/reaction/like
+```
