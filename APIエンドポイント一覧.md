@@ -9,7 +9,7 @@
 |🤟を押す |POST | api/reaction/like | '{"id":INTEGER}' |  |
 
 
-#### `curl`を用いたサンプル
+### `curl`を用いたサンプル
 
 - エピソードの投稿
 ```sh
